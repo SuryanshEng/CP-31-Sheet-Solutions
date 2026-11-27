@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+ll D(ll A, ll B, ll C, ll E) {
+    return llabs(A - C) + llabs(B - E);
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N, M, I, J;
+        cin >> N >> M >> I >> J;
+        ll X[4] = {1, 1, N, N}, Y[4] = {1, M, 1, M};
+        ll B = -1;
+        int P = 0, Q = 0;
+        for (int a = 0; a < 4; a++)
+            for (int b = a; b < 4; b++) {
+                ll S = D(I, J, X[a], Y[a]) + D(X[a], Y[a], X[b], Y[b]) + D(X[b], Y[b], I, J);
+                if (S > B) B = S, P = a, Q = b;
+            }
+        cout << X[P] << " " << Y[P] << " " << X[Q] << " " << Y[Q] << "\n";
+    }
+}
