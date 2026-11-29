@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, K;
+        cin >> N >> K;
+        int BEST = 100, TWO = 0;
+        bool H = false;
+        for (int i = 0; i < N; i++) {
+            int X;
+            cin >> X;
+            BEST = min(BEST, (K - X % K) % K);
+            if (X % 4 == 0) TWO += 2;
+            else if (X % 2 == 0) TWO += 1;
+            if (X % 4 == 3) H = true;
+        }
+        if (K == 4) {
+            if (TWO >= 2) cout << 0 << "\n";
+            else if (TWO == 1) cout << 1 << "\n";
+            else cout << (H ? 1 : 2) << "\n";
+        } else cout << BEST << "\n";
+    }
+}
