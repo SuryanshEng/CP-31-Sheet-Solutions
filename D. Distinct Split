@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        string S;
+        cin >> N >> S;
+        vector<int> SUF(N + 1, 0);
+        bitset<26> SEEN;
+        for (int i = N - 1; i >= 0; i--) {
+            SEEN[S[i] - 'a'] = 1;
+            SUF[i] = SEEN.count();
+        }
+        SEEN.reset();
+        int ANS = 0;
+        for (int i = 0; i + 1 < N; i++) {
+            SEEN[S[i] - 'a'] = 1;
+            ANS = max(ANS, (int)SEEN.count() + SUF[i + 1]);
+        }
+        cout << ANS << "\n";
+    }
+}
