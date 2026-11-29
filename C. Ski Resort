@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N, K, Q;
+        cin >> N >> K >> Q;
+        ll ANS = 0, L = 0;
+        for (int i = 0; i < N; i++) {
+            ll X;
+            cin >> X;
+            if (X <= Q) {
+                L++;
+                if (L >= K) ANS += L - K + 1;
+            } else L = 0;
+        }
+        cout << ANS << "\n";
+    }
+}
