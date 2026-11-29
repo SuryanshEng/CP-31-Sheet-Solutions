@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        ll P;
+        cin >> N >> P;
+        vector<pair<ll, ll>> V(N);
+        for (auto &v : V) cin >> v.second;
+        for (auto &v : V) cin >> v.first;
+        sort(V.begin(), V.end());
+        ll ANS = P, NEED = N - 1;
+        for (auto &v : V) {
+            if (NEED == 0 || v.first >= P) break;
+            ll K = min(v.second, NEED);
+            ANS += K * v.first;
+            NEED -= K;
+        }
+        ANS += NEED * P;
+        cout << ANS << "\n";
+    }
+}
