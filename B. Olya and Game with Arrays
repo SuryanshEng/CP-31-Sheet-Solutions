@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        ll G = LLONG_MAX, SUM = 0, MS = LLONG_MAX;
+        for (int i = 0; i < N; i++) {
+            int M;
+            cin >> M;
+            ll F = LLONG_MAX, S = LLONG_MAX;
+            while (M--) {
+                ll X;
+                cin >> X;
+                if (X < F) S = F, F = X;
+                else if (X < S) S = X;
+            }
+            G = min(G, F);
+            SUM += S;
+            MS = min(MS, S);
+        }
+        cout << G + SUM - MS << "\n";
+    }
+}
