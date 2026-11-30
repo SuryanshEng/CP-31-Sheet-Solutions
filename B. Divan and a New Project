@@ -1,0 +1,29 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<pair<ll, int>> V(N);
+        for (int i = 0; i < N; i++) {
+            cin >> V[i].first;
+            V[i].second = i + 1;
+        }
+        sort(V.rbegin(), V.rend());
+        vector<ll> X(N + 1, 0);
+        ll ANS = 0;
+        for (int k = 0; k < N; k++) {
+            ll D = k / 2 + 1;
+            X[V[k].second] = (k % 2 ? -D : D);
+            ANS += 2 * V[k].first * D;
+        }
+        cout << ANS << "\n";
+        for (int i = 0; i <= N; i++) cout << X[i] << " \n"[i == N];
+    }
+}
