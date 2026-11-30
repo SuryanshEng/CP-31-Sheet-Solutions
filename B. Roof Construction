@@ -1,0 +1,18 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        int P = 1;
+        while (P * 2 <= N - 1) P *= 2;
+        for (int i = P - 1; i >= 0; i--) cout << i << " ";
+        for (int i = P; i < N; i++) cout << i << " ";
+        cout << "\n";
+    }
+}
