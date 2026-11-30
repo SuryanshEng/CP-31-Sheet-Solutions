@@ -1,0 +1,32 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> S(N), P(N);
+        for (auto &x : S) cin >> x;
+        bool OK = true;
+        for (int l = 0; l < N && OK;) {
+            int r = l;
+            while (r + 1 < N && S[r + 1] == S[l]) r++;
+            if (r == l) {
+                OK = false;
+                break;
+            }
+            for (int i = l; i < r; i++) P[i] = i + 2;
+            P[r] = l + 1;
+            l = r + 1;
+        }
+        if (!OK) {
+            cout << -1 << "\n";
+            continue;
+        }
+        for (int i = 0; i < N; i++) cout << P[i] << " \n"[i == N - 1];
+    }
+}
