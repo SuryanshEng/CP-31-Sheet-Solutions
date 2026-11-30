@@ -1,0 +1,21 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, R, B;
+        cin >> N >> R >> B;
+        int G = B + 1;
+        string S;
+        for (int i = 0; i < G; i++) {
+            int C = R / G + (i < R % G);
+            S += string(C, 'R');
+            if (i < B) S += 'B';
+        }
+        cout << S << "\n";
+    }
+}
