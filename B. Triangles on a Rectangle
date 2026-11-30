@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll W, H;
+        cin >> W >> H;
+        ll ANS = 0;
+        for (int s = 0; s < 4; s++) {
+            int K;
+            cin >> K;
+            ll F = 0, L = 0;
+            for (int i = 0; i < K; i++) {
+                ll X;
+                cin >> X;
+                if (i == 0) F = X;
+                L = X;
+            }
+            ANS = max(ANS, (L - F) * (s < 2 ? H : W));
+        }
+        cout << ANS << "\n";
+    }
+}
