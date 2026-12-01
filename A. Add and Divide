@@ -1,0 +1,23 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll A, B;
+        cin >> A >> B;
+        ll ANS = LLONG_MAX;
+        for (ll k = 0; k <= 40; k++) {
+            ll D = B + k;
+            if (D == 1) continue;
+            ll X = A, C = k;
+            while (X) X /= D, C++;
+            ANS = min(ANS, C);
+        }
+        cout << ANS << "\n";
+    }
+}
