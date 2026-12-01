@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, M;
+        cin >> N >> M;
+        int S = 0, NEG = 0, MN = INT_MAX;
+        for (int i = 0; i < N * M; i++) {
+            int X;
+            cin >> X;
+            if (X < 0) NEG++;
+            S += abs(X);
+            MN = min(MN, abs(X));
+        }
+        cout << (NEG % 2 ? S - 2 * MN : S) << "\n";
+    }
+}
