@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+bool fair(ll X) {
+    for (ll Y = X; Y; Y /= 10) {
+        int D = Y % 10;
+        if (D && X % D) return false;
+    }
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N;
+        cin >> N;
+        while (!fair(N)) N++;
+        cout << N << "\n";
+    }
+}
