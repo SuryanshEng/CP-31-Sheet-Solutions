@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        string S;
+        cin >> N >> S;
+        int B = 0, MN = 0;
+        for (char C : S) {
+            B += (C == '(') ? 1 : -1;
+            MN = min(MN, B);
+        }
+        cout << -MN << "\n";
+    }
+}
