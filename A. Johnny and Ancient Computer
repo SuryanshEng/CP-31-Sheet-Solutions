@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll A, B;
+        cin >> A >> B;
+        if (A < B) swap(A, B);
+        if (A % B) {
+            cout << -1 << "\n";
+            continue;
+        }
+        ll R = A / B;
+        if (R & (R - 1)) {
+            cout << -1 << "\n";
+            continue;
+        }
+        int E = __builtin_ctzll(R);
+        cout << (E + 2) / 3 << "\n";
+    }
+}
