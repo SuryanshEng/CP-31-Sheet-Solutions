@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        string A, B;
+        cin >> A >> B;
+        int N = A.size(), M = B.size(), L = 0;
+        vector<vector<int>> D(N + 1, vector<int>(M + 1, 0));
+        for (int i = 1; i <= N; i++)
+            for (int j = 1; j <= M; j++)
+                if (A[i - 1] == B[j - 1]) {
+                    D[i][j] = D[i - 1][j - 1] + 1;
+                    L = max(L, D[i][j]);
+                }
+        cout << N + M - 2 * L << "\n";
+    }
+}
