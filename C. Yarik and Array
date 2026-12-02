@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        ll CUR = 0, ANS = LLONG_MIN;
+        int PREV = 0;
+        for (int i = 0; i < N; i++) {
+            ll X;
+            cin >> X;
+            if (i && ((X & 1) != (PREV & 1))) CUR = max(X, CUR + X);
+            else CUR = X;
+            PREV = X;
+            ANS = max(ANS, CUR);
+        }
+        cout << ANS << "\n";
+    }
+}
