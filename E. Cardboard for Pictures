@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+typedef __int128 LL;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N, C;
+        cin >> N >> C;
+        ll S = 0, S2 = 0;
+        for (int i = 0; i < N; i++) {
+            ll x;
+            cin >> x;
+            S += x;
+            S2 += x * x;
+        }
+        ll LO = 1, HI = 1000000000;
+        while (LO < HI) {
+            ll W = (LO + HI) / 2;
+            LL V = (LL)S2 + (LL)4 * W * S + (LL)4 * N * W * W;
+            if (V >= C) HI = W;
+            else LO = W + 1;
+        }
+        cout << LO << "\n";
+    }
+}
