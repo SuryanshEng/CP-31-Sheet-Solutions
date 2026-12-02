@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, K;
+        cin >> N >> K;
+        vector<ll> A(N), B(N);
+        for (auto &x : A) cin >> x;
+        for (auto &x : B) cin >> x;
+        ll PA = 0, MB = 0, ANS = 0;
+        for (int m = 1; m <= min(N, K); m++) {
+            PA += A[m - 1];
+            MB = max(MB, B[m - 1]);
+            ANS = max(ANS, PA + (ll)(K - m) * MB);
+        }
+        cout << ANS << "\n";
+    }
+}
