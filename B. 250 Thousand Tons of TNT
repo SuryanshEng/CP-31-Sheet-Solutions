@@ -1,0 +1,32 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<ll> P(N + 1, 0);
+        for (int i = 0; i < N; i++) {
+            ll X;
+            cin >> X;
+            P[i + 1] = P[i] + X;
+        }
+        ll ANS = 0;
+        for (int K = 1; K <= N; K++) {
+            if (N % K) continue;
+            ll MX = LLONG_MIN, MN = LLONG_MAX;
+            for (int i = 0; i < N; i += K) {
+                ll S = P[i + K] - P[i];
+                MX = max(MX, S);
+                MN = min(MN, S);
+            }
+            ANS = max(ANS, MX - MN);
+        }
+        cout << ANS << "\n";
+    }
+}
