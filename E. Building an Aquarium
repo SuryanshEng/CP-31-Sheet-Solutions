@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        ll X;
+        cin >> N >> X;
+        vector<ll> A(N);
+        ll MX = 0;
+        for (auto &a : A) cin >> a, MX = max(MX, a);
+        ll LO = 1, HI = MX + X;
+        while (LO < HI) {
+            ll MID = (LO + HI + 1) / 2;
+            ll W = 0;
+            for (ll a : A) {
+                if (a < MID) W += MID - a;
+                if (W > X) break;
+            }
+            if (W <= X) LO = MID;
+            else HI = MID - 1;
+        }
+        cout << LO << "\n";
+    }
+}
