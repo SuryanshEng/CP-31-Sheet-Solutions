@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        ll S = 0, MN = LLONG_MAX;
+        int NEG = 0;
+        for (int i = 0; i < N; i++) {
+            ll X;
+            cin >> X;
+            if (X < 0) NEG++;
+            S += llabs(X);
+            MN = min(MN, llabs(X));
+        }
+        cout << (NEG % 2 ? S - 2 * MN : S) << "\n";
+    }
+}
