@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> A(N), B(N);
+        for (auto &x : A) cin >> x;
+        for (auto &x : B) cin >> x;
+        int L = 0, R = N - 1;
+        while (A[L] == B[L]) L++;
+        while (A[R] == B[R]) R--;
+        while (R + 1 < N && B[R + 1] >= B[R]) R++;
+        while (L > 0 && B[L - 1] <= B[L]) L--;
+        cout << L + 1 << " " << R + 1 << "\n";
+    }
+}
