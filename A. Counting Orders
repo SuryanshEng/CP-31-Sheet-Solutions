@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+const ll MOD = 1000000007;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> A(N), B(N);
+        for (auto &x : A) cin >> x;
+        for (auto &x : B) cin >> x;
+        sort(A.begin(), A.end());
+        sort(B.rbegin(), B.rend());
+        ll ANS = 1;
+        for (int i = 0; i < N; i++) {
+            ll C = A.end() - upper_bound(A.begin(), A.end(), B[i]);
+            ll W = C - i;
+            if (W <= 0) {
+                ANS = 0;
+                break;
+            }
+            ANS = ANS * (W % MOD) % MOD;
+        }
+        cout << ANS << "\n";
+    }
+}
