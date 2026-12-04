@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<ll> C(N);
+        for (auto &x : C) cin >> x;
+        sort(C.begin(), C.end());
+        bool OK = C[0] == 1;
+        ll S = C[0];
+        for (int i = 1; i < N && OK; i++) {
+            if (C[i] > S) OK = false;
+            S += C[i];
+        }
+        cout << (OK ? "YES" : "NO") << "\n";
+    }
+}
