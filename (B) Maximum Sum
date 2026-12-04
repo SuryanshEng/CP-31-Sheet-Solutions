@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, K;
+        cin >> N >> K;
+        vector<ll> A(N), P(N + 1, 0);
+        for (auto &x : A) cin >> x;
+        sort(A.begin(), A.end());
+        for (int i = 0; i < N; i++) P[i + 1] = P[i] + A[i];
+        ll ANS = 0;
+        for (int i = 0; i <= K; i++)
+            ANS = max(ANS, P[N - (K - i)] - P[2 * i]);
+        cout << ANS << "\n";
+    }
+}
