@@ -1,0 +1,18 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+const ll MOD = 1000000007;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N;
+        cin >> N;
+        ll A = N % MOD, B = (N + 1) % MOD, C = (4 * N - 1) % MOD;
+        ll R = A * B % MOD * C % MOD * 166666668 % MOD * 2022 % MOD;
+        cout << R << "\n";
+    }
+}
