@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        string S;
+        cin >> S;
+        ll N = S.size();
+        if (count(S.begin(), S.end(), '1') == N) {
+            cout << N * N << "\n";
+            continue;
+        }
+        string D = S + S;
+        ll L = 0, C = 0;
+        for (char ch : D) {
+            C = ch == '1' ? C + 1 : 0;
+            L = max(L, C);
+        }
+        ll H = (L + 1) / 2, W = L + 1 - H;
+        cout << (L ? H * W : 0) << "\n";
+    }
+}
