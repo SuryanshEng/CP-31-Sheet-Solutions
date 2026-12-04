@@ -1,0 +1,23 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<ll> A(N);
+        ll S = 0;
+        for (auto &x : A) cin >> x, S += x;
+        ll P = 0, ANS = 1;
+        for (int i = 0; i + 1 < N; i++) {
+            P += A[i];
+            ANS = max(ANS, __gcd(S, P));
+        }
+        cout << ANS << "\n";
+    }
+}
