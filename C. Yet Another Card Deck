@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int N, Q;
+    cin >> N >> Q;
+    int POS[51] = {};
+    for (int i = 1; i <= N; i++) {
+        int A;
+        cin >> A;
+        if (!POS[A]) POS[A] = i;
+    }
+    while (Q--) {
+        int T;
+        cin >> T;
+        int P = POS[T];
+        cout << P << " ";
+        for (int c = 1; c <= 50; c++)
+            if (POS[c] && POS[c] < P) POS[c]++;
+        POS[T] = 1;
+    }
+    cout << "\n";
+}
