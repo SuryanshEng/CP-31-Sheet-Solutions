@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool check(const vector<int> &A, int X) {
+    int l = 0, r = A.size() - 1;
+    while (l < r) {
+        if (A[l] == X) l++;
+        else if (A[r] == X) r--;
+        else if (A[l] != A[r]) return false;
+        else l++, r--;
+    }
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> A(N);
+        for (auto &x : A) cin >> x;
+        int l = 0, r = N - 1;
+        while (l < r && A[l] == A[r]) l++, r--;
+        bool OK = l >= r || check(A, A[l]) || check(A, A[r]);
+        cout << (OK ? "YES" : "NO") << "\n";
+    }
+}
