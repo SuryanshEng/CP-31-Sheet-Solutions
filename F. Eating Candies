@@ -1,0 +1,23 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> W(N);
+        for (auto &x : W) cin >> x;
+        int L = 0, R = N - 1, ANS = 0;
+        long long SA = 0, SB = 0;
+        while (L <= R) {
+            if (SA <= SB) SA += W[L++];
+            else SB += W[R--];
+            if (SA == SB) ANS = L + (N - 1 - R);
+        }
+        cout << ANS << "\n";
+    }
+}
