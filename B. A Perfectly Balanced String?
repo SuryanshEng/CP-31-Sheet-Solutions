@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        string S;
+        cin >> S;
+        int N = S.size();
+        set<char> D(S.begin(), S.end());
+        int K = D.size();
+        bool OK = true;
+        set<char> F(S.begin(), S.begin() + min(K, N));
+        if ((int)F.size() != K) OK = false;
+        for (int i = 0; i + K < N && OK; i++)
+            if (S[i] != S[i + K]) OK = false;
+        cout << (OK ? "YES" : "NO") << "\n";
+    }
+}
