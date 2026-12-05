@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> A(N);
+        for (auto &x : A) cin >> x;
+        int X = A[N - 1], LEN = 1, ANS = 0;
+        while (LEN < N) {
+            if (A[N - 1 - LEN] == X) LEN++;
+            else {
+                ANS++;
+                LEN *= 2;
+            }
+        }
+        cout << ANS << "\n";
+    }
+}
