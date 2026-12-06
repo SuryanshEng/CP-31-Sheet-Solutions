@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N, X, Y;
+        cin >> N >> X >> Y;
+        ll L = X / __gcd(X, Y) * Y;
+        ll A = N / X - N / L, B = N / Y - N / L;
+        ll TOP = A * N - A * (A - 1) / 2;
+        ll BOT = B * (B + 1) / 2;
+        cout << TOP - BOT << "\n";
+    }
+}
