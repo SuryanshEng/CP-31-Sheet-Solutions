@@ -1,0 +1,23 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        int M = N * (N - 1) / 2;
+        vector<int> B(M);
+        for (auto &x : B) cin >> x;
+        sort(B.begin(), B.end());
+        int P = 0;
+        for (int i = 0; i < N - 1; i++) {
+            cout << B[P] << " ";
+            P += N - 1 - i;
+        }
+        cout << 1000000000 << "\n";
+    }
+}
