@@ -1,0 +1,29 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> A(N);
+        for (auto &x : A) cin >> x;
+        sort(A.begin(), A.end());
+        long long ANS = 0;
+        int PV = -1, PC = 0;
+        for (int i = 0; i < N;) {
+            int j = i;
+            while (j < N && A[j] == A[i]) j++;
+            int C = j - i;
+            int P = (PV == A[i] - 1) ? PC : 0;
+            ANS += max(0, C - P);
+            PV = A[i];
+            PC = C;
+            i = j;
+        }
+        cout << ANS << "\n";
+    }
+}
