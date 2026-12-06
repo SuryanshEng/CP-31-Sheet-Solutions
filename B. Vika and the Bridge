@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, K;
+        cin >> N >> K;
+        vector<int> LAST(K + 1, 0), M1(K + 1, 0), M2(K + 1, 0);
+        auto upd = [&](int c, int g) {
+            if (g > M1[c]) M2[c] = M1[c], M1[c] = g;
+            else if (g > M2[c]) M2[c] = g;
+        };
+        for (int i = 1; i <= N; i++) {
+            int C;
+            cin >> C;
+            upd(C, i - LAST[C] - 1);
+            LAST[C] = i;
+        }
+        int ANS = N;
+        for (int c = 1; c <= K; c++) {
+            if (!LAST[c]) continue;
+            upd(c, N - LAST[c]);
+            ANS = min(ANS, max(M1[c] / 2, M2[c]));
+        }
+        cout << ANS << "\n";
+    }
+}
