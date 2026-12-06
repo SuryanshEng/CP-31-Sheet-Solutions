@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<vector<ll>> V(3, vector<ll>(N));
+        vector<vector<int>> I(3);
+        for (int k = 0; k < 3; k++) {
+            for (auto &x : V[k]) cin >> x;
+            vector<int> id(N);
+            iota(id.begin(), id.end(), 0);
+            partial_sort(id.begin(), id.begin() + 3, id.end(),
+                         [&](int x, int y) { return V[k][x] > V[k][y]; });
+            I[k] = {id[0], id[1], id[2]};
+        }
+        ll ANS = 0;
+        for (int x : I[0])
+            for (int y : I[1])
+                for (int z : I[2])
+                    if (x != y && y != z && x != z)
+                        ANS = max(ANS, V[0][x] + V[1][y] + V[2][z]);
+        cout << ANS << "\n";
+    }
+}
