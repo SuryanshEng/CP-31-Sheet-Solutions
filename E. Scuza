@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, Q;
+        cin >> N >> Q;
+        vector<ll> M(N), P(N + 1, 0);
+        ll MX = 0;
+        for (int i = 0; i < N; i++) {
+            ll A;
+            cin >> A;
+            MX = max(MX, A);
+            M[i] = MX;
+            P[i + 1] = P[i] + A;
+        }
+        while (Q--) {
+            ll K;
+            cin >> K;
+            int C = upper_bound(M.begin(), M.end(), K) - M.begin();
+            cout << P[C] << " ";
+        }
+        cout << "\n";
+    }
+}
