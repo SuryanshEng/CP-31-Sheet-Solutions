@@ -1,0 +1,39 @@
+#pragma GCC optimize("O3,unroll-loops")
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cin.tie(0)->sync_with_stdio(0);
+    int n, q;
+    if (!(cin >> n >> q)) return 0;
+    vector<long long> a(n + 1);
+    long long sum = 0;
+    for (int i = 1; i <= n; ++i) {
+        cin >> a[i];
+        sum += a[i];
+    }
+    int ver = 0, last_ver = 0;
+    long long global_val = 0;
+    vector<int> v(n + 1, 0);
+    while (q--) {
+        int t;
+        cin >> t;
+        if (t == 1) {
+            int i;
+            long long x;
+            cin >> i >> x;
+            long long cur = (v[i] == last_ver ? a[i] : global_val);
+            sum += x - cur;
+            a[i] = x;
+            v[i] = last_ver;
+        } else {
+            long long x;
+            cin >> x;
+            global_val = x;
+            last_ver = ++ver;
+            sum = x * n;
+        }
+        cout << sum << '\n';
+    }
+    return 0;
+}
