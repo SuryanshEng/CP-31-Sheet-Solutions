@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        string S;
+        cin >> N >> S;
+        vector<int> C(N + 1, 0);
+        for (int k = 1; k <= N; k++)
+            for (int m = k; m <= N && S[m - 1] == '0'; m += k)
+                if (!C[m]) C[m] = k;
+        ll ANS = 0;
+        for (int i = 1; i <= N; i++) ANS += C[i];
+        cout << ANS << "\n";
+    }
+}
