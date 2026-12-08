@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int N, Q;
+    cin >> N >> Q;
+    vector<ll> V(N + 1);
+    vector<int> T(N + 1, 0);
+    ll SUM = 0, LAZY = 0;
+    int LT = 0;
+    for (int i = 1; i <= N; i++) {
+        cin >> V[i];
+        SUM += V[i];
+    }
+    for (int q = 1; q <= Q; q++) {
+        int TP;
+        cin >> TP;
+        if (TP == 1) {
+            int I;
+            ll X;
+            cin >> I >> X;
+            ll CUR = T[I] < LT ? LAZY : V[I];
+            SUM += X - CUR;
+            V[I] = X;
+            T[I] = q;
+        } else {
+            ll X;
+            cin >> X;
+            SUM = N * X;
+            LAZY = X;
+            LT = q;
+        }
+        cout << SUM << "\n";
+    }
+}
