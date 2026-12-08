@@ -1,0 +1,29 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        ll N;
+        int M;
+        cin >> N >> M;
+        vector<ll> A(M), G;
+        for (auto &x : A) cin >> x;
+        sort(A.begin(), A.end());
+        for (int i = 0; i + 1 < M; i++) G.push_back(A[i + 1] - A[i] - 1);
+        G.push_back(A[0] + N - A[M - 1] - 1);
+        sort(G.rbegin(), G.rend());
+        ll S = 0, t = 0;
+        for (ll g : G) {
+            ll r = g - 2 * t;
+            if (r <= 0) continue;
+            if (r == 1) S += 1, t += 1;
+            else S += r - 1, t += 2;
+        }
+        cout << N - S << "\n";
+    }
+}
