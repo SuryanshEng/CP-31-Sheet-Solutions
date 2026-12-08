@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        ll X;
+        cin >> N >> X;
+        vector<ll> A(N);
+        for (auto &a : A) cin >> a;
+        sort(A.begin(), A.end());
+        ll P = 0, ANS = 0;
+        for (int k = 1; k <= N; k++) {
+            P += A[k - 1];
+            if (P > X) break;
+            ANS += (X - P) / k + 1;
+        }
+        cout << ANS << "\n";
+    }
+}
