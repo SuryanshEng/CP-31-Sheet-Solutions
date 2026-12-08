@@ -1,0 +1,72 @@
+#pragma GCC optimize("O3,unroll-loops")
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MOD = 998244353;
+int dp[18][1 << 17];
+int pw[18][1005];
+
+int main() {
+    cin.tie(0)->sync_with_stdio(0);
+    int n;
+    string s;
+    if (!(cin >> n >> s)) return 0;
+
+    vector<int> pref(n + 1, 0);
+    for (int i = 0; i < n; ++i) pref[i + 1] = pref[i] + (s[i] == '?');
+    int tot = pref[n];
+
+    for (int k = 1; k <= 17; ++k) {
+        pw[k][0] = 1;
+        for (int i = 1; i <= tot; ++i) pw[k][i] = int(1LL * pw[k][i - 1] * k % MOD);
+    }
+
+    auto process = [&](int l, int r) {
+        int mask = 0, free_pairs = 0;
+        while (l >= 0 && r < n) {
+            if (s[l] != '?' && s[r] != '?') {
+                if (s[l] != s[r]) break;
+            } else if (s[l] == '?' && s[r] == '?') {
+                ++free_pairs;
+            } else {
+                char c = (s[l] == '?' ? s[r] : s[l]);
+                mask |= (1 << (c - 'a'));
+            }
+            int out = tot - (pref[r + 1] - pref[l]);
+            int cnt = __builtin_popcount(unsigned(mask));
+            for (int k = max(1, cnt); k <= 17; ++k) {
+                int add = int(1LL * pw[k][free_pairs] * pw[k][out] % MOD);
+                dp[k][mask] += add;
+                if (dp[k][mask] >= MOD) dp[k][mask] -= MOD;
+            }
+            --l; ++r;
+        }
+    };
+
+    for (int i = 0; i < n; ++i) {
+        process(i, i);
+        process(i, i + 1);
+    }
+
+    for (int k = 1; k <= 17; ++k) {
+        for (int i = 0; i < 17; ++i) {
+            for (int m = 0; m < (1 << 17); ++m) {
+                if (m & (1 << i)) {
+                    dp[k][m] += dp[k][m ^ (1 << i)];
+                    if (dp[k][m] >= MOD) dp[k][m] -= MOD;
+                }
+            }
+        }
+    }
+
+    int q;
+    cin >> q;
+    while (q--) {
+        string t;
+        cin >> t;
+        int m = 0;
+        for (char c : t) m |= (1 << (c - 'a'));
+        cout << dp[t.size()][m] << '\n';
+    }
+    return 0;
+}
