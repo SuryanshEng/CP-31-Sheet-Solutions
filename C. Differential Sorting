@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<long long> A(N);
+        for (auto &x : A) cin >> x;
+        if (A[N - 2] > A[N - 1]) {
+            cout << -1 << "\n";
+            continue;
+        }
+        if (is_sorted(A.begin(), A.end())) {
+            cout << 0 << "\n";
+            continue;
+        }
+        if (A[N - 1] < 0) {
+            cout << -1 << "\n";
+            continue;
+        }
+        cout << N - 2 << "\n";
+        for (int i = 1; i <= N - 2; i++)
+            cout << i << " " << N - 1 << " " << N << "\n";
+    }
+}
