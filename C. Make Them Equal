@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        char C;
+        string S;
+        cin >> N >> C >> S;
+        if (count(S.begin(), S.end(), C) == N) {
+            cout << 0 << "\n";
+            continue;
+        }
+        int X = 0;
+        for (int x = 2; x <= N && !X; x++) {
+            bool OK = true;
+            for (int i = x; i <= N && OK; i += x)
+                if (S[i - 1] != C) OK = false;
+            if (OK) X = x;
+        }
+        if (X) cout << 1 << "\n" << X << "\n";
+        else cout << 2 << "\n" << N - 1 << " " << N << "\n";
+    }
+}
