@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, S;
+        cin >> N >> S;
+        vector<int> A(N);
+        for (auto &x : A) cin >> x;
+        int L = 0, SUM = 0, BEST = -1;
+        for (int r = 0; r < N; r++) {
+            SUM += A[r];
+            while (SUM > S) SUM -= A[L++];
+            if (SUM == S) BEST = max(BEST, r - L + 1);
+        }
+        cout << (BEST < 0 ? -1 : N - BEST) << "\n";
+    }
+}
